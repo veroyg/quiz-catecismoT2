@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Catecismo FSSPX — Quiz Para Aprender</title>
+  <meta name="description" content="Aprenda a doutrina católica jogando! Quiz completo baseado no Catecismo FSSPX - Para Aprender." />
+  <meta name="theme-color" content="#102542" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Catecismo Quiz" />
+
+  <!-- Ícone SVG embutido para Tela Inicial (iOS / Android) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23102542'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23d4af37' stroke-width='10' stroke-opacity='0.45'/%3E%3Cpath d='M232 96h48v112h112v48H280v160h-48V256H120v-48h112z' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23102542'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23d4af37' stroke-width='10' stroke-opacity='0.45'/%3E%3Cpath d='M232 96h48v112h112v48H280v160h-48V256H120v-48h112z' fill='%23d4af37'/%3E%3C/svg%3E" />
+
+  <!-- Fontes elegantes e legíveis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Cinzel', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#091526',
+              900: '#102542',
+              800: '#193763',
+              700: '#244b85',
+            },
+            gold: {
+              300: '#f3d98b',
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b38f22',
+            },
+            parchment: {
+              50: '#fcfaf5',
+              100: '#f7f2e7',
+              200: '#ede3ce',
+              300: '#dfd0b2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f7f2e7;
+      color: #102542;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .selectable-text {
+      user-select: text;
+    }
+
+    /* Padrão sutil de fundo */
+    .bg-sacred-pattern {
+      background-color: #f7f2e7;
+      background-image: radial-gradient(#d4af37 0.65px, transparent 0.65px), radial-gradient(#102542 0.45px, #f7f2e7 0.45px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .card-sacred {
+      background: #ffffff;
+      border: 1px solid #e6dbc4;
+      box-shadow: 0 10px 25px -5px rgba(16, 37, 66, 0.08), 0 4px 10px -4px rgba(16, 37, 66, 0.04);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #b89124 100%);
+      color: #091526;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-navy {
+      background: linear-gradient(135deg, #102542 0%, #193763 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 37, 66, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-navy:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-sacred-pattern min-h-screen flex flex-col antialiased">
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-30 bg-navy-900 text-white shadow-md border-b border-gold-500/30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <div class="w-9 h-9 rounded-xl bg-navy-800 border border-gold-500/50 flex items-center justify-center shrink-0 group-active:scale-95 transition">
+          <!-- Cruz Dourada -->
+          <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10.5 2h3v6h6v3h-6v11h-3V11h-6V8h6V2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-sm sm:text-base font-bold tracking-wide text-gold-300 leading-tight">Catecismo FSSPX</h1>
+          <p class="text-[11px] text-slate-300 leading-tight">Para Aprender • Quiz Católico</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Botão Som -->
+        <button id="btn-sound" onclick="toggleSound()" title="Ativar/Desativar Som" class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-white/10 transition active:scale-95" aria-label="Alternar som">
+          <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+        </button>
+
+        <!-- Botão Instalar App -->
+        <button onclick="openInstallModal()" title="Salvar na Tela Inicial" class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-white/10 transition active:scale-95 flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+          </svg>
+          <span class="hidden sm:inline">Salvar App</span>
+        </button>
+
+        <!-- Botão Compartilhar -->
+        <button onclick="shareApp()" title="Compartilhar Link" class="p-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold transition active:scale-95 flex items-center gap-1.5 text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span class="hidden sm:inline">Compartilhar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-gold-500/50 flex items-center gap-2.5 text-sm font-medium max-w-[90vw]">
+      <span class="text-gold-400 text-base">✦</span>
+      <span id="toast-message">Link copiado!</span>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-16">
+
+    <!-- ==================== TELA INICIAL (HOME) ==================== -->
+    <section id="view-home" class="space-y-6 animate-fade-up">
+
+      <!-- Card de Boas-vindas / Hero -->
+      <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white p-6 sm:p-8 shadow-xl border border-gold-500/30 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-400/30 text-gold-300 text-xs font-medium mb-3">
+            <span>✝</span>
+            <span>Doutrina Católica • Catecismo Completo</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+            Aprenda a Fé Católica Jogando
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base mt-2 leading-relaxed">
+            Todas as perguntas e respostas do livreto <strong>“Para Aprender” (FSSPX)</strong>, incluindo os 10 Mandamentos, a Virtude da Pureza, as Virtudes Teologais, os Mandamentos da Igreja e os Pecados Capitais.
+          </p>
+
+          <!-- Estatísticas Rápidas -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-6 pt-5 border-t border-white/15">
+            <div class="bg-white/5 rounded-2xl p-3 text-center">
+              <div id="stat-total-questions" class="text-xl sm:text-2xl font-bold text-gold-400">68</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Perguntas</div>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-3 text-center">
+              <div id="stat-mastered" class="text-xl sm:text-2xl font-bold text-emerald-400">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Aprendidas</div>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-3 text-center">
+              <div id="stat-best-score" class="text-xl sm:text-2xl font-bold text-amber-300">0</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Recorde Pts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões Principais de Jogo -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button onclick="startQuiz('quick')" class="btn-gold rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-3 cursor-pointer">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-900/75">Modo Recomendado</div>
+            <div class="text-lg font-bold text-navy-950 mt-0.5">Rodada Rápida (15)</div>
+            <div class="text-xs text-navy-900/80 mt-1">15 perguntas sorteadas de todos os temas</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-navy-950/10 flex items-center justify-center shrink-0 text-xl font-bold">
+            ▶
+          </div>
+        </button>
+
+        <button onclick="startQuiz('all')" class="btn-navy rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-3 cursor-pointer border border-gold-500/20">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-300">Desafio Completo</div>
+            <div class="text-lg font-bold text-white mt-0.5">Todas as Perguntas</div>
+            <div id="btn-all-subtitle" class="text-xs text-slate-300 mt-1">Responda todas as perguntas do catecismo</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-gold-400 text-xl">
+            ★
+          </div>
+        </button>
+      </div>
+
+      <!-- Ações Secundárias: Revisar Erros, Orações e Instalar/Compartilhar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="btn-review-wrong" onclick="startQuiz('wrong')" class="card-sacred rounded-2xl p-4 text-left hover:border-rose-300 transition flex items-center justify-between sm:flex-col sm:items-start gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">↺</span>
+            <span class="font-semibold text-sm text-navy-900">Revisar Erros</span>
+          </div>
+          <span id="wrong-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 pendentes</span>
+        </button>
+
+        <button onclick="openPrayersModal()" class="card-sacred rounded-2xl p-4 text-left hover:border-gold-500 transition flex items-center justify-between sm:flex-col sm:items-start gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">🙏</span>
+            <span class="font-semibold text-sm text-navy-900">Orações & Leis</span>
+          </div>
+          <span class="text-xs text-slate-500">Ato de Contrição, Mandamentos...</span>
+        </button>
+
+        <button onclick="openInstallModal()" class="card-sacred rounded-2xl p-4 text-left hover:border-navy-700 transition flex items-center justify-between sm:flex-col sm:items-start gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-navy-800 flex items-center justify-center font-bold text-sm">📲</span>
+            <span class="font-semibold text-sm text-navy-900">Salvar no Celular</span>
+          </div>
+          <span class="text-xs text-slate-500">Adicionar à tela inicial</span>
+        </button>
+      </div>
+
+      <!-- Lista de Temas / Capítulos -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900">Estudar por Tema</h3>
+            <p class="text-xs text-slate-600">Toque em um capítulo para praticar exclusivamente aquele assunto</p>
+          </div>
+          <button onclick="resetProgressConfirm()" class="text-xs text-slate-500 hover:text-rose-700 underline py-1 px-2">
+            Zerar progresso
+          </button>
+        </div>
+
+        <div id="topics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- Card de Compartilhamento no Rodapé -->
+      <div class="card-sacred rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-parchment-100 to-white border-gold-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <h4 class="font-serif font-bold text-navy-900 text-base">Evangelize compartilhando!</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Envie este link no WhatsApp ou grupos de catequese para que outras pessoas aprendam jogando.</p>
+        </div>
+        <button onclick="shareApp()" class="btn-navy px-5 py-3 rounded-2xl font-semibold text-sm shrink-0 w-full sm:w-auto flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span>Compartilhar Link</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TELA DO QUIZ ==================== -->
+    <section id="view-quiz" class="hidden space-y-5 animate-fade-up">
+
+      <!-- Barra Superior do Quiz -->
+      <div class="card-sacred rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <button onclick="goHome()" class="text-slate-600 hover:text-navy-900 font-semibold flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-slate-100">
+            <span>←</span>
+            <span>Sair</span>
+          </button>
+
+          <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-navy-900/5 text-navy-900 font-semibold text-xs truncate max-w-[55%]">
+            Tema
+          </span>
+
+          <div class="flex items-center gap-1.5 font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+            <span>★</span>
+            <span id="quiz-score">0</span>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] font-medium text-slate-500">
+            <span id="quiz-progress-text">Pergunta 1 de 15</span>
+            <span id="quiz-streak-text" class="text-emerald-700 font-semibold"></span>
+          </div>
+          <div class="w-full h-2.5 bg-parchment-200 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-navy-800 to-gold-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card da Pergunta -->
+      <div class="card-sacred rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold-600" id="question-chapter">Capítulo</div>
+          <h2 id="question-text" class="text-lg sm:text-xl font-bold text-navy-950 leading-snug selectable-text">
+            Carregando pergunta...
+          </h2>
+        </div>
+
+        <!-- Opções de Resposta -->
+        <div id="options-container" class="space-y-3">
+          <!-- Botões inseridos via JS -->
+        </div>
+
+        <!-- Caixa de Feedback / Explicação -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-2 animate-fade-up">
+          <div class="flex items-center gap-2 font-bold text-base" id="feedback-title">
+            <!-- Título Certo/Errado -->
+          </div>
+          <div id="feedback-explanation" class="text-slate-700 selectable-text">
+            <!-- Reforço do catecismo -->
+          </div>
+        </div>
+
+        <!-- Botão Próxima Pergunta -->
+        <div id="next-btn-wrapper" class="hidden pt-1">
+          <button id="btn-next-question" onclick="nextQuestion()" class="btn-navy w-full py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>Próxima Pergunta</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA DE RESULTADO ==================== -->
+    <section id="view-result" class="hidden space-y-6 animate-fade-up">
+      <div class="card-sacred rounded-3xl p-6 sm:p-8 text-center space-y-5 relative overflow-hidden">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center text-4xl shadow-lg">
+          🏆
+        </div>
+
+        <div>
+          <div id="result-rank" class="inline-block px-3.5 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Bom Catequizando
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-950">Rodada Concluída!</h2>
+          <p id="result-message" class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-md mx-auto">
+            Continue estudando o Catecismo para conhecer e amar mais a Deus.
+          </p>
+        </div>
+
+        <!-- Placar Detalhado -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div class="bg-parchment-100 rounded-2xl p-3.5 border border-parchment-200">
+            <div id="res-correct" class="text-2xl font-bold text-emerald-700">0</div>
+            <div class="text-xs text-slate-600 font-medium">Acertos</div>
+          </div>
+          <div class="bg-parchment-100 rounded-2xl p-3.5 border border-parchment-200">
+            <div id="res-percent" class="text-2xl font-bold text-navy-900">0%</div>
+            <div class="text-xs text-slate-600 font-medium">Aproveitamento</div>
+          </div>
+          <div class="bg-parchment-100 rounded-2xl p-3.5 border border-parchment-200">
+            <div id="res-points" class="text-2xl font-bold text-amber-600">0</div>
+            <div class="text-xs text-slate-600 font-medium">Pontos</div>
+          </div>
+        </div>
+
+        <!-- Botões de Ação Pós-Jogo -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-3 max-w-md mx-auto">
+          <button onclick="shareResult()" class="btn-gold flex-1 py-3.5 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+            <span>Compartilhar Resultado</span>
+          </button>
+          <button onclick="replayCurrentMode()" class="btn-navy flex-1 py-3.5 px-5 rounded-2xl font-bold text-sm">
+            Jogar Novamente
+          </button>
+        </div>
+
+        <div>
+          <button onclick="goHome()" class="text-sm font-semibold text-slate-600 hover:text-navy-900 underline py-2">
+            Voltar ao Menu Principal
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: INSTALAR NA TELA INICIAL ==================== -->
+  <div id="modal-install" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 space-y-5 shadow-2xl border border-parchment-200 max-h-[90vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">📲</span>
+          <h3 class="font-serif font-bold text-lg text-navy-900">Salvar na Tela Inicial</h3>
+        </div>
+        <button onclick="closeInstallModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Você pode salvar este quiz como um aplicativo direto na tela inicial do seu celular para abrir com um toque, sem precisar baixar nada na loja:
+      </p>
+
+      <!-- Botão nativo se o navegador disparar beforeinstallprompt -->
+      <div id="native-install-box" class="hidden">
+        <button id="btn-native-install" class="btn-gold w-full py-3.5 rounded-2xl font-bold text-sm">
+          Instalar Aplicativo Agora
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <!-- Instruções Android -->
+        <div class="rounded-2xl bg-parchment-100 p-4 border border-parchment-200 space-y-1.5">
+          <div class="font-bold text-navy-900 flex items-center gap-2">
+            <span>🤖</span>
+            <span>No Android (Google Chrome):</span>
+          </div>
+          <ol class="list-decimal list-inside text-slate-700 space-y-1 text-xs sm:text-sm">
+            <li>Toque nos <strong>três pontinhos (⋮)</strong> no canto superior direito do navegador.</li>
+            <li>Selecione <strong>“Adicionar à tela inicial”</strong> ou <strong>“Instalar aplicativo”</strong>.</li>
+            <li>Confirme tocando em <strong>Adicionar</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Instruções iPhone / iPad -->
+        <div class="rounded-2xl bg-parchment-100 p-4 border border-parchment-200 space-y-1.5">
+          <div class="font-bold text-navy-900 flex items-center gap-2">
+            <span>🍎</span>
+            <span>No iPhone ou iPad (Safari):</span>
+          </div>
+          <ol class="list-decimal list-inside text-slate-700 space-y-1 text-xs sm:text-sm">
+            <li>Toque no ícone de <strong>Compartilhar (quadrado com seta para cima ⬆)</strong> na barra inferior.</li>
+            <li>Role as opções para baixo e toque em <strong>“Adicionar à Tela de Início”</strong>.</li>
+            <li>Toque em <strong>Adicionar</strong> no canto superior direito.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pt-1 flex gap-2.5">
+        <button onclick="shareApp()" class="btn-navy flex-1 py-3 rounded-2xl font-semibold text-sm">
+          Copiar / Enviar Link
+        </button>
+        <button onclick="closeInstallModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ORAÇÕES E MANDAMENTOS DO LIVRETO ==================== -->
+  <div id="modal-prayers" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl border border-parchment-200 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 sticky top-0 bg-white z-10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">✝</span>
+          <h3 class="font-serif font-bold text-lg text-navy-900">Orações & Textos para Decorar</h3>
+        </div>
+        <button onclick="closePrayersModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700 selectable-text">
+        <div class="rounded-2xl bg-parchment-50 p-4 border border-parchment-200 space-y-2">
+          <h4 class="font-serif font-bold text-navy-900">Ato de Contrição</h4>
+          <p class="leading-relaxed italic">
+            “Senhor meu Jesus Cristo, Deus e homem verdadeiro, Criador e Redentor meu: por serdes Vós quem sois, sumamente bom e digno de ser amado sobre todas as coisas, e porque Vos amo e estimo, pesa-me, Senhor, de todo o meu coração, de Vos ter ofendido; pesa-me também de ter perdido o céu e merecido o inferno; e proponho firmemente, ajudado com o auxílio de Vossa divina graça, emendar-me e nunca mais Vos tornar a ofender. Espero alcançar o perdão de minhas culpas pela Vossa infinita misericórdia. Amém.”
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-parchment-50 p-4 border border-parchment-200 space-y-2">
+          <h4 class="font-serif font-bold text-navy-900">Os Dez Mandamentos de Deus</h4>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Amar a Deus sobre todas as coisas.</li>
+            <li>Não tomar o Santo Nome de Deus em vão.</li>
+            <li>Santificar os domingos e festas de guarda.</li>
+            <li>Honrar pai e mãe.</li>
+            <li>Não matar.</li>
+            <li>Não pecar contra a castidade.</li>
+            <li>Não furtar.</li>
+            <li>Não levantar falso testemunho.</li>
+            <li>Não cobiçar a mulher do próximo.</li>
+            <li>Não desejar as coisas alheias.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl bg-parchment-50 p-4 border border-parchment-200 space-y-2">
+          <h4 class="font-serif font-bold text-navy-900">Os Cinco Mandamentos da Igreja</h4>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Ouvir Missa inteira nos Domingos e festas de guarda;</li>
+            <li>Confessar-se ao menos uma vez por ano;</li>
+            <li>Comungar ao menos para a Páscoa da Ressurreição;</li>
+            <li>Jejuar e abster-se de carne conforme manda a Santa Mãe Igreja;</li>
+            <li>Pagar o dízimo segundo o costume.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl bg-parchment-50 p-4 border border-parchment-200 space-y-2">
+          <h4 class="font-serif font-bold text-navy-900">Confesso (Confiteor)</h4>
+          <p class="leading-relaxed italic">
+            “Eu, pecador, me confesso a Deus todo-poderoso, à Bem-Aventurada sempre Virgem Maria, ao bem-aventurado São Miguel Arcanjo, ao bem-aventurado São João Batista, aos santos apóstolos São Pedro e São Paulo, a todos os Santos e a vós, Padre, que pequei muitas vezes por pensamentos, palavras e obras, por minha culpa, minha culpa, minha máxima culpa. Portanto, rogo à bem-aventurada sempre Virgem Maria, ao bem-aventurado São Miguel Arcanjo, ao bem-aventurado São João Batista, aos santos Apóstolos São Pedro e São Paulo, a todos os Santos e a vós, Padre, que rogueis por mim a Deus Nosso Senhor.”
+          </p>
+        </div>
+      </div>
+
+      <button onclick="closePrayersModal()" class="btn-navy w-full py-3.5 rounded-2xl font-bold text-sm">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMAR ZERAR PROGRESSO ==================== -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-2xl border border-parchment-200 text-center animate-fade-up">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl font-bold">!</div>
+      <h3 class="font-serif font-bold text-lg text-navy-900">Zerar todo o progresso?</h3>
+      <p class="text-xs sm:text-sm text-slate-600">Isso apagará suas perguntas aprendidas, o recorde de pontos e a lista de revisão neste aparelho.</p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm">Cancelar</button>
+        <button onclick="executeResetProgress()" class="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">Sim, zerar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * BANCO DE DADOS COMPLETO DO CATECISMO FSSPX - PARA APRENDER (2026)
+     * Todas as perguntas e respostas extraídas fielmente das 31 páginas do documento.
+     */
+    const TOPICS = [
+      { id: 'lei_deus', title: '1. A Lei de Deus', icon: '📜', desc: 'Existência de Deus e os 10 Mandamentos' },
+      { id: 'jesus_modelo', title: '2. Jesus, Nosso Modelo e Culto', icon: '✝️', desc: 'Imitar a Cristo, adoração e virtude da religião' },
+      { id: 'primeiro_mandamento', title: '3. Amar a Deus sobre todas as coisas', icon: '👑', desc: '1º Mandamento e os tipos de culto' },
+      { id: 'fe', title: '4. A Fé', icon: '🕯️', desc: 'Virtude sobrenatural, deveres e pecados contra a Fé' },
+      { id: 'esperanca', title: '5. A Esperança', icon: '⚓', desc: 'Confiança na graça e no Céu; presunção e desespero' },
+      { id: 'caridade_deus', title: '6. A Caridade para com Deus', icon: '❤️', desc: 'Amor a Deus e o pecado de indiferença' },
+      { id: 'caridade_proximo', title: '7. A Caridade para com o Próximo', icon: '🤝', desc: 'Amar a todos os homens, até os inimigos' },
+      { id: 'virgem_santos', title: '8. Culto à Santíssima Virgem e Santos', icon: '🌹', desc: 'Veneração a Maria, aos Santos e às imagens' },
+      { id: 'segundo_mandamento', title: '9. 2º Mandamento: Santo Nome de Deus', icon: '🗣️', desc: 'Juramento, perjúrio, blasfêmia e voto' },
+      { id: 'terceiro_mandamento', title: '10. 3º Mandamento: Domingos e Festas', icon: '⛪', desc: 'Santa Missa, descanso e divertimentos honestos' },
+      { id: 'quarto_mandamento', title: '11. 4º Mandamento: Pais, Filhos e Pátria', icon: '👨‍👩‍👧‍👦', desc: 'Deveres dos pais, deveres cívicos e com todos os povos' },
+      { id: 'quinto_mandamento', title: '12. 5º Mandamento: Vida e Escândalo', icon: '🛡️', desc: 'Respeito à vida do corpo e da alma' },
+      { id: 'pureza', title: '13. 6º e 9º Mandamentos: A Pureza', icon: '⚜️', desc: 'Castidade, guarda dos sentidos e templo do Espírito Santo', highlight: true },
+      { id: 'setimo_decimo', title: '14. 7º e 10º Mandamentos: Bens da Terra', icon: '⚖️', desc: 'Justiça, propriedade legítima e restituição' },
+      { id: 'oitavo_mandamento', title: '15. 8º Mandamento: A Verdade', icon: '🕊️', desc: 'Mentira, calúnia, fofoca e julgamento temerário' },
+      { id: 'mandamentos_igreja', title: '16. Os Mandamentos da Igreja', icon: '🏛️', desc: 'Os 5 mandamentos e as festas de obrigação no Brasil' },
+      { id: 'igreja_papa', title: '17. A Igreja e o Papa', icon: '🔑', desc: 'Fundação da Igreja, o Papa e os Bispos' },
+      { id: 'pecado_venial', title: '18. Pecado Venial e Ocasião de Pecado', icon: '⚠️', desc: 'Diferença do pecado venial e fuga das ocasiões' },
+      { id: 'vicios_capitais', title: '19. Os Sete Pecados Capitais (Vícios)', icon: '🔥', desc: 'Orgulho, avareza, impureza, inveja, gula, cólera e preguiça' },
+      { id: 'vida_crista', title: '20. Vida Cristã no Dia a Dia', icon: '☀️', desc: 'Oferecer o dia a Deus e arrependimento após o pecado' }
+    ];
+
+    const QUESTIONS = [
+      // --- CAPÍTULO 1: A LEI DE DEUS (Pág. 2) ---
+      {
+        id: 'q1',
+        topic: 'lei_deus',
+        q: 'O que é Deus?',
+        correct: 'Deus é um espírito, eterno, infinitamente perfeito, Criador e Mestre de todas as coisas.',
+        wrong: [
+          'Deus é uma força da natureza que surgiu junto com o universo e habita apenas nos templos.',
+          'Deus é um ser material e visível que governa apenas o céu, deixando a terra ao acaso.',
+          'Deus é um espírito criado pelos anjos para ordenar as leis humanas no Monte Sinai.'
+        ],
+        note: 'Deus gravou sua lei nos corações de todos os homens (a consciência) e a deu a Moisés no Monte Sinai.'
+      },
+      {
+        id: 'q2',
+        topic: 'lei_deus',
+        q: 'Por que você tem certeza que existe um Deus?',
+        correct: 'Eu tenho certeza que existe um Deus porque todas as criaturas provam sua existência.',
+        wrong: [
+          'Porque apenas os cientistas conseguiram ver Deus através de telescópios modernos.',
+          'Porque os governos humanos decretaram sua existência por meio de leis civis.',
+          'Porque não existe nenhuma ordem ou beleza nas criaturas visíveis do universo.'
+        ],
+        note: 'Toda obra exige um autor: a ordem e a existência de todas as criaturas provam que existe um Criador.'
+      },
+      {
+        id: 'q3',
+        topic: 'lei_deus',
+        q: 'Como você reconhece a vontade de Deus?',
+        correct: 'Eu conheço a vontade de Deus pelos 10 mandamentos que Deus deu a Moisés no monte Sinai: é o que chamamos de lei Mosaica.',
+        wrong: [
+          'Apenas seguindo os desejos pessoais e as opiniões da maioria das pessoas de cada época.',
+          'Pelos astros e sinais da sorte, pois Deus não deixou nenhuma lei escrita aos homens.',
+          'Somente pelas leis trabalhistas e códigos civis criados pelos tribunais terrenos.'
+        ],
+        note: 'Os 10 Mandamentos são a expressão da vontade de Deus: dizem o bem que devemos fazer e o mal que devemos evitar.'
+      },
+
+      // --- CAPÍTULO 2: JESUS, NOSSO MODELO E CULTO (Págs. 3 e 4) ---
+      {
+        id: 'q4',
+        topic: 'jesus_modelo',
+        q: 'Qual é o grande modelo de todos os cristãos?',
+        correct: 'O grande modelo de todos os cristãos é Nosso Senhor Jesus Cristo, pois Ele diz no Evangelho: "Eu vos dei o exemplo para que façam como fiz."',
+        wrong: [
+          'Os reis e governantes poderosos deste mundo, pois possuem riquezas e autoridade terrena.',
+          'O profeta Moisés apenas, pois Jesus Cristo não nos deixou nenhum exemplo de vida.',
+          'Cada cristão é o único modelo de si mesmo, não precisando imitar ninguém.'
+        ],
+        note: 'Jesus nos ensina a observar os mandamentos tanto pela sua palavra quanto pelo seu exemplo.'
+      },
+      {
+        id: 'q5',
+        topic: 'jesus_modelo',
+        q: 'O que você deve fazer para imitar Nosso Senhor Jesus Cristo?',
+        correct: 'Para imitar Nosso Senhor Jesus Cristo, devo fazer sempre a vontade de Deus, nosso Pai, como Jesus mesmo dizia: "Eu faço sempre o desejo de meu Pai."',
+        wrong: [
+          'Devo fazer apenas a minha própria vontade e buscar sempre a vida mais fácil e cômoda.',
+          'Devo rezar apenas uma vez por ano e ignorar os mandamentos no dia a dia.',
+          'Devo buscar elogios dos homens sempre que realizar alguma boa ação.'
+        ],
+        note: 'Durante toda a sua vida na Terra, Nosso Senhor fez somente cumprir a vontade de Deus seu Pai.'
+      },
+      {
+        id: 'q6',
+        topic: 'jesus_modelo',
+        q: 'Como você pode conhecer a vontade de Deus (além da lei Mosaica)?',
+        correct: 'Eu posso conhecer a vontade de Deus pelo ensinamento de Nosso Senhor em seu Evangelho: é o que se chama a lei evangélica.',
+        wrong: [
+          'Pelas superstições populares e horóscopos publicados diariamente.',
+          'Pela lei do mais forte, que dispensa os ensinamentos do Evangelho.',
+          'Pelas tradições pagãs antigas que negam a divindade de Cristo.'
+        ],
+        note: 'Jesus veio nos ensinar a observar corretamente os mandamentos por meio da lei evangélica.'
+      },
+      {
+        id: 'q7',
+        topic: 'jesus_modelo',
+        q: 'Você deve adorar Nosso Senhor Jesus Cristo?',
+        correct: 'Sim, devo adorar Nosso Senhor Jesus Cristo porque Ele é Deus. Nós devemos adorar o Sagrado Coração de Jesus porque Ele é o coração do Filho de Deus feito homem.',
+        wrong: [
+          'Não, porque Nosso Senhor Jesus Cristo foi apenas um bom profeta humano e não Deus.',
+          'Sim, mas devemos adorá-Lo da mesma forma que adoramos os anjos e os santos.',
+          'Não, porque a adoração só pode ser prestada às imagens de pedra e madeira.'
+        ],
+        note: 'A adoração é um culto devido somente a Deus e a Jesus Cristo, Filho de Deus feito homem.'
+      },
+      {
+        id: 'q8',
+        topic: 'jesus_modelo',
+        q: 'Quais são os principais atos do culto público?',
+        correct: 'Os principais atos do culto público são: a Santa Missa, a recitação do breviário, os ofícios paroquiais, as procissões e as outras cerimônias feitas em nome da Igreja.',
+        wrong: [
+          'Apenas as orações feitas em silêncio no quarto antes de dormir.',
+          'As festas mundanas, os espetáculos de teatro e as reuniões comerciais.',
+          'Somente o pagamento de impostos civis e o cumprimento das leis de trânsito.'
+        ],
+        note: 'O culto público é aquele que é prestado a Deus oficialmente em nome da Igreja.'
+      },
+      {
+        id: 'q9',
+        topic: 'jesus_modelo',
+        q: 'Como se chama a virtude pela qual devolvemos a Deus todos os deveres que Lhe devemos?',
+        correct: 'A virtude pela qual devolvemos a Deus todos os deveres que Lhe devemos é a virtude da religião.',
+        wrong: [
+          'A virtude da temperança, que regula apenas o uso dos alimentos e bebidas.',
+          'A virtude da fortaleza, que serve exclusivamente para suportar dores físicas.',
+          'A virtude da prudência econômica, que ensina a administrar bens materiais.'
+        ],
+        note: 'Pela virtude da religião rendemos a Deus o culto e a honra que Lhe são devidos como Criador.'
+      },
+
+      // --- CAPÍTULO 3: AMAR A DEUS SOBRE TODAS AS COISAS (Pág. 5) ---
+      {
+        id: 'q10',
+        topic: 'primeiro_mandamento',
+        q: 'Como o catecismo resume o primeiro mandamento da Lei de Deus?',
+        correct: 'Adorarás somente a Deus e O amarás acima de tudo.',
+        wrong: [
+          'Amarás as criaturas e os bens terrenos acima de Deus.',
+          'Adorarás a Deus apenas nos dias de festa, esquecendo-O nos dias comuns.',
+          'Respeitarás a Deus somente quando Ele atender a todos os teus pedidos materiais.'
+        ],
+        note: 'Devemos adorar a Deus e amá-Lo mais do que tudo porque Ele é o Criador e Mestre soberano de todas as coisas.'
+      },
+      {
+        id: 'q11',
+        topic: 'primeiro_mandamento',
+        q: 'O que é adorar a Deus?',
+        correct: 'Adorar a Deus é dar-Lhe as honras que Lhe devemos como Criador e Mestre Soberano de todas as coisas.',
+        wrong: [
+          'É pedir-Lhe apenas dinheiro e saúde sem jamais agradecer ou obedecer aos seus mandamentos.',
+          'É tratar Deus como um igual, sem precisar de reverência, respeito ou submissão.',
+          'É prestar a mesma honra de Deus aos santos, aos anjos e às criaturas.'
+        ],
+        note: 'A adoração reconhece a soberania absoluta de Deus sobre toda a criação.'
+      },
+      {
+        id: 'q12',
+        topic: 'primeiro_mandamento',
+        q: 'Que tipos de culto você deve dar a Deus?',
+        correct: 'Eu devo dar a Deus um culto interior, um culto exterior e um culto público.',
+        wrong: [
+          'Apenas um culto interior na mente, pois Deus não quer que o corpo participe da oração.',
+          'Somente um culto exterior com gestos, mesmo que o coração esteja longe de Deus.',
+          'Apenas um culto privado, dispensando a Santa Missa e o culto público da Igreja.'
+        ],
+        note: 'Culto interior (na alma), culto exterior (corpo unido à alma, como o sinal da Cruz e genuflexão) e culto público (em nome da Igreja).'
+      },
+
+      // --- CAPÍTULO 4: A FÉ (Págs. 6 e 7) ---
+      {
+        id: 'q13',
+        topic: 'fe',
+        q: 'O que é a Fé?',
+        correct: 'A Fé é uma virtude sobrenatural pela qual nós acreditamos firmemente em todas as verdades que Jesus Cristo nos revelou e que Ele nos ensina por sua Igreja.',
+        wrong: [
+          'É apenas um sentimento vago de otimismo de que tudo vai dar certo na vida.',
+          'É acreditar somente naquilo que podemos ver, tocar e comprovar em laboratório.',
+          'É escolher livremente quais dogmas da Igreja queremos aceitar e quais queremos rejeitar.'
+        ],
+        note: 'As virtudes teologais (Fé, Esperança e Caridade) são infundidas por Deus em nossa alma no Batismo.'
+      },
+      {
+        id: 'q14',
+        topic: 'fe',
+        q: 'É razoável acreditar nas verdades reveladas por Jesus Cristo?',
+        correct: 'Sim, é razoável acreditar nas verdades reveladas por Jesus Cristo porque as profecias e os milagres de Nosso Senhor são a prova muito certa de que Ele disse a verdade.',
+        wrong: [
+          'Não, porque a Fé exige que a pessoa abandone completamente o uso da razão.',
+          'Não, porque Jesus Cristo nunca realizou milagres nem cumpriu profecias.',
+          'Sim, mas apenas porque os costumes antigos obrigam as pessoas a acreditarem sem provas.'
+        ],
+        note: 'As profecias e os milagres de Nosso Senhor confirmam de modo seguro a verdade de sua palavra.'
+      },
+      {
+        id: 'q15',
+        topic: 'fe',
+        q: 'Quando é que você peca contra a Fé?',
+        correct: 'Eu pecarei contra a Fé: se eu duvidar voluntariamente de uma verdade revelada; se eu me envergonhar de parecer cristão; se eu me expor a perder a Fé.',
+        wrong: [
+          'Apenas se eu não souber explicar de cor todos os livros de teologia.',
+          'Quando faço o sinal da Cruz em público ou defendo a Igreja diante de críticas.',
+          'Quando estudo o catecismo e rezo pedindo a Deus o aumento da Fé.'
+        ],
+        note: 'Devemos ter orgulho de ser cristãos e jamais duvidar voluntariamente das verdades reveladas.'
+      },
+      {
+        id: 'q16',
+        topic: 'fe',
+        q: 'É permitido renegar sua Fé?',
+        correct: 'Não, nunca é permitido renegar sua Fé, nem fazer ou dizer o que é contrário à Fé, mesmo para escapar da morte.',
+        wrong: [
+          'Sim, é permitido negar a Fé sempre que alguém zombar de nós na escola ou no trabalho.',
+          'Sim, podemos dizer palavras contrárias à Fé para agradar amigos ou evitar dificuldades.',
+          'Sim, desde que a pessoa peça desculpas mentalmente enquanto nega a Cristo em público.'
+        ],
+        note: 'Os mártires preferiram morrer a renegar a Fé em Nosso Senhor Jesus Cristo.'
+      },
+      {
+        id: 'q17',
+        topic: 'fe',
+        q: 'Como você se expõe de maneira a perder a sua Fé?',
+        correct: 'Eu me exponho de maneira a perder a minha Fé: se eu negligenciar a minha instrução a respeito da doutrina cristã; se eu escutar os que a atacam; se eu fizer leituras ruins.',
+        wrong: [
+          'Assistindo à Santa Missa aos domingos e frequentando as aulas de catecismo.',
+          'Rezando o terço diariamente e lendo a vida dos santos.',
+          'Defendendo a verdade católica quando ela é atacada.'
+        ],
+        note: 'Descuidar da instrução religiosa, ouvir ataques contra a Fé e fazer leituras ruins coloca nossa Fé em grave perigo.'
+      },
+      {
+        id: 'q18',
+        topic: 'fe',
+        q: 'Quais são seus deveres para com a Fé?',
+        correct: 'Meus deveres para com a Fé são: de fortificá-la em mim com a oração e com o estudo; de fazer com que os outros a conheçam e a amem; de defendê-la se ela for atacada.',
+        wrong: [
+          'Esconder a minha Fé para que ninguém nunca saiba que sou católico.',
+          'Deixar de estudar o catecismo depois da Primeira Comunhão e nunca falar de Deus aos outros.',
+          'Concordar com todos os erros contra a religião para evitar qualquer conversa.'
+        ],
+        note: 'Devemos fortalecer nossa Fé pela oração e pelo estudo, propagá-la e defendê-la.'
+      },
+
+      // --- CAPÍTULO 5: A ESPERANÇA (Pág. 8) ---
+      {
+        id: 'q19',
+        topic: 'esperanca',
+        q: 'O que é a Esperança?',
+        correct: 'A Esperança é uma virtude sobrenatural pela qual esperamos de Deus com uma confiança firme sua graça neste mundo e a felicidade eterna no outro.',
+        wrong: [
+          'É esperar que Deus nos dê riqueza, fama e ausência total de sofrimentos nesta Terra.',
+          'É confiar exclusivamente nas nossas próprias forças humanas sem precisar da graça de Deus.',
+          'É acreditar que todos irão para o Céu automaticamente, mesmo sem se arrepender dos pecados.'
+        ],
+        note: 'Pela Esperança aguardamos com firme confiança a graça nesta vida e a felicidade eterna do Céu.'
+      },
+      {
+        id: 'q20',
+        topic: 'esperanca',
+        q: 'Por que esperamos de Deus sua graça neste mundo e a felicidade eterna no outro?',
+        correct: 'Esperamos de Deus sua graça neste mundo e a felicidade eterna no outro porque Deus nos prometeu isto e porque Jesus Cristo mereceu isto por nós.',
+        wrong: [
+          'Porque somos perfeitos por natureza e Deus tem obrigação de nos recompensar por nossos méritos próprios.',
+          'Porque o Céu pode ser comprado com bens materiais e prestígio social.',
+          'Porque não existe inferno nem justiça divina após a morte.'
+        ],
+        note: 'Nossa esperança se apoia nas promessas fiéis de Deus e nos méritos infinitos de Jesus Cristo na Cruz.'
+      },
+      {
+        id: 'q21',
+        topic: 'esperanca',
+        q: 'Como você pode pecar contra a Esperança?',
+        correct: 'Posso pecar contra a Esperança por presunção ou por desespero.',
+        wrong: [
+          'Apenas por caridade e humildade diante da misericórdia de Deus.',
+          'Por confiar na ajuda da graça divina para vencer as tentações.',
+          'Por pedir perdão a Deus logo após cometer uma falta.'
+        ],
+        note: 'Desespero é perder a confiança na bondade de Deus; presunção é contar só com as próprias forças ou abusar da misericórdia divina expondo-se ao pecado.'
+      },
+
+      // --- CAPÍTULO 6: A CARIDADE PARA COM DEUS (Págs. 9 e 10) ---
+      {
+        id: 'q22',
+        topic: 'caridade_deus',
+        q: 'O que é a Caridade?',
+        correct: 'A Caridade é uma virtude sobrenatural pela qual nós amamos a Deus mais do que tudo e o próximo como a nós mesmos por amor de Deus.',
+        wrong: [
+          'É apenas dar esmolas materiais de vez em quando sem precisar amar a Deus.',
+          'É amar apenas os amigos e parentes que nos tratam bem, excluindo os demais.',
+          'É amar as coisas materiais mais do que a Deus e ao próximo.'
+        ],
+        note: 'A caridade une o amor supremo a Deus e o amor ao próximo por causa de Deus.'
+      },
+      {
+        id: 'q23',
+        topic: 'caridade_deus',
+        q: 'Por que devemos amar a Deus?',
+        correct: 'Devemos amar a Deus porque Ele é um Pai infinitamente bom, em uma palavra, porque Ele é Deus.',
+        wrong: [
+          'Somente por medo de castigos terrenos, pois Deus não nos ama.',
+          'Apenas quando recebemos favores financeiros ou sucesso profissional.',
+          'Porque Deus precisa do nosso amor para continuar existindo.'
+        ],
+        note: 'Deus nos ama desde sempre com um amor infinito, nos deu tudo e nos prepara um lugar no Céu.'
+      },
+      {
+        id: 'q24',
+        topic: 'caridade_deus',
+        q: 'Como você pode pecar contra o amor de Deus?',
+        correct: 'Eu posso pecar contra o amor de Deus se eu mostrar indiferença para com Deus ou se cometo um pecado mortal.',
+        wrong: [
+          'Quando sinto tristeza por ter ofendido a Deus e procuro a confissão.',
+          'Quando penso frequentemente em Deus durante o meu trabalho e estudo.',
+          'Quando obedeço aos mandamentos mesmo quando isso exige sacrifício.'
+        ],
+        note: 'O pecado mortal destrói a caridade na alma, e a indiferença esfria nosso amor por Deus.'
+      },
+      {
+        id: 'q25',
+        topic: 'caridade_deus',
+        q: 'Quando é que pecamos por indiferença para com Deus?',
+        correct: 'Pecamos por indiferença quando negligenciamos habitualmente nossos deveres religiosos como a oração, os sacramentos, a Missa do domingo.',
+        wrong: [
+          'Quando rezamos com fervor todos os dias e comungamos com frequência.',
+          'Quando reservamos o domingo para o descanso honesto e a Santa Missa.',
+          'Quando agradecemos a Deus antes e depois das refeições.'
+        ],
+        note: 'Negligenciar habitualmente a oração, os sacramentos e a Missa dominical é pecado de indiferença.'
+      },
+
+      // --- CAPÍTULO 7: A CARIDADE PARA COM O PRÓXIMO (Págs. 9 e 11) ---
+      {
+        id: 'q26',
+        topic: 'caridade_proximo',
+        q: 'Você pode amar a Deus, se você não ama o seu próximo?',
+        correct: 'Não, eu não posso amar a Deus, se eu não amo o meu próximo.',
+        wrong: [
+          'Sim, posso amar perfeitamente a Deus mesmo odiando e desejando o mal às pessoas.',
+          'Sim, o amor a Deus não tem nenhuma relação com o modo como tratamos os outros.',
+          'Sim, desde que eu reze muitas orações, posso guardar rancor de quem me ofendeu.'
+        ],
+        note: 'Se eu não amo meu próximo, é sinal de que não amo verdadeiramente a Deus.'
+      },
+      {
+        id: 'q27',
+        topic: 'caridade_proximo',
+        q: 'Por que você deve amar todos os homens?',
+        correct: 'Eu devo amar todos os homens porque Jesus Cristo me ordenou isso e porque todos os homens são meus irmãos, criados como eu à imagem de Deus e redimidos pelo sangue de Jesus Cristo.',
+        wrong: [
+          'Apenas porque todos os homens são perfeitos e nunca cometem erros contra nós.',
+          'Somente os que pertencem ao mesmo país ou à mesma família que nós.',
+          'Não devemos amar todos os homens, mas apenas aqueles que nos elogiam.'
+        ],
+        note: 'Todos os homens são criados à imagem de Deus e remidos pelo Sangue de Jesus Cristo.'
+      },
+      {
+        id: 'q28',
+        topic: 'caridade_proximo',
+        q: 'Por que você deve amar até mesmo seus inimigos?',
+        correct: 'Eu devo amar até mesmo os meus inimigos porque Jesus Cristo me ordenou isso e porque Ele me deu o exemplo.',
+        wrong: [
+          'Não devo amar meus inimigos; devo vingar-me deles na primeira oportunidade.',
+          'Devo amá-los apenas se eles pedirem desculpas publicamente primeiro.',
+          'Jesus Cristo ordenou amar apenas os amigos e odiar os inimigos.'
+        ],
+        note: 'Na Cruz, Nosso Senhor perdoou seus algozes, dando-nos o exemplo supremo de amor aos inimigos.'
+      },
+      {
+        id: 'q29',
+        topic: 'caridade_proximo',
+        q: 'O que é amar o próximo como a mim mesmo?',
+        correct: 'Amar o próximo como a mim mesmo é desejar para ele e procurar dar-lhe tudo que eu puder, os mesmos bens que a mim mesmo.',
+        wrong: [
+          'É aprovar os pecados do próximo para não contrariá-lo.',
+          'É dar ao próximo apenas o que sobra e não tem mais utilidade para nós.',
+          'É colocar o próximo acima de Deus e desobedecer à Lei divina por causa dele.'
+        ],
+        note: 'Meu próximo quer dizer todos os homens, até mesmo os nossos inimigos.'
+      },
+      {
+        id: 'q30',
+        topic: 'caridade_proximo',
+        q: 'O que lhe obriga a caridade para com o próximo?',
+        correct: 'A caridade para com o próximo me obriga: a perdoar-lhe o mal que ele possa ter me feito; a não desejar-lhe nem causar-lhe nenhum mal; a procurar para ele o que ele precisa para sua alma e para seu corpo.',
+        wrong: [
+          'Apenas a não roubar seus bens materiais, podendo desejar-lhe o mal em pensamento.',
+          'A cuidar somente das necessidades materiais dele, sem se importar com a salvação de sua alma.',
+          'A guardar lembrança das ofensas recebidas até que ele pague pelo que fez.'
+        ],
+        note: 'A verdadeira caridade cuida tanto do bem da alma quanto do corpo do próximo, perdoando as ofensas.'
+      },
+
+      // --- CAPÍTULO 8: CULTO À SANTÍSSIMA VIRGEM E AOS SANTOS (Pág. 12) ---
+      {
+        id: 'q31',
+        topic: 'virgem_santos',
+        q: 'Você deve honrar a Santíssima Virgem Maria mais do que os anjos e os Santos?',
+        correct: 'Sim, devo honrar a Santíssima Virgem Maria mais do que os Anjos e os Santos porque ela é a Mãe de Deus e também minha mãe.',
+        wrong: [
+          'Não, porque a Santíssima Virgem tem exatamente a mesma dignidade que qualquer santo comum.',
+          'Sim, devemos adorá-la como se ela fosse uma quarta pessoa da Santíssima Trindade.',
+          'Não, porque os anjos são superiores à Mãe de Deus.'
+        ],
+        note: 'Honramos a Santíssima Virgem com um culto todo especial (hiperdulia), pois ela é a Mãe de Deus e nossa Mãe.'
+      },
+      {
+        id: 'q32',
+        topic: 'virgem_santos',
+        q: 'Como você deve honrar a Santíssima Virgem?',
+        correct: 'Eu devo honrar a Santíssima Virgem amando-a como minha mãe, rezando para ela com confiança e imitando suas virtudes.',
+        wrong: [
+          'Apenas guardando uma medalha sem jamais rezar nem procurar imitar sua pureza e humildade.',
+          'Adorando suas estátuas como se a madeira ou o gesso tivessem poder próprio.',
+          'Rezando a ela apenas quando esquecemos de Deus.'
+        ],
+        note: 'Amar como mãe, rezar com confiança e imitar suas virtudes é o verdadeiro culto a Nossa Senhora.'
+      },
+      {
+        id: 'q33',
+        topic: 'virgem_santos',
+        q: 'Você deve honrar os Santos?',
+        correct: 'Sim, eu devo honrar os Santos porque eles são os amigos de Deus e meus protetores diante Dele.',
+        wrong: [
+          'Não, porque os Santos não podem rezar por nós no Céu.',
+          'Sim, mas devemos adorá-los com o mesmo culto devido somente a Deus.',
+          'Não, porque honrar os Santos diminui a glória de Jesus Cristo.'
+        ],
+        note: 'Honramos os Santos porque estão sempre perto de Deus e intercedem por nós.'
+      },
+      {
+        id: 'q34',
+        topic: 'virgem_santos',
+        q: 'Você deve honrar as imagens de Nosso Senhor, da Santíssima Virgem e dos Santos?',
+        correct: 'Sim, eu devo honrar as imagens de Nosso Senhor, da Santíssima Virgem e dos Santos porque elas os representam.',
+        wrong: [
+          'Não, porque toda imagem religiosa é proibida e constitui idolatria.',
+          'Sim, porque as imagens possuem vida própria e ouvem por si mesmas nossas orações.',
+          'Não, porque as imagens nos impedem de pensar em Deus e no Céu.'
+        ],
+        note: 'As imagens nos fazem pensar em Nosso Senhor, na Virgem e nos Santos; a honra vai para quem elas representam.'
+      },
+
+      // --- CAPÍTULO 9: 2º MANDAMENTO - NÃO FALAR SEU SANTO NOME EM VÃO (Págs. 13 e 14) ---
+      {
+        id: 'q35',
+        topic: 'segundo_mandamento',
+        q: 'O que nos proíbe o segundo mandamento de Deus?',
+        correct: 'O segundo mandamento de Deus nos proíbe jurar em vão, blasfemar e faltar aos votos que tenhamos feito.',
+        wrong: [
+          'Proíbe pronunciar o Nome de Deus durante as orações e cânticos religiosos.',
+          'Proíbe fazer promessas de boas obras a Deus mesmo com intenção piedosa.',
+          'Proíbe dizer a verdade diante de um juiz quando somos chamados a depor.'
+        ],
+        note: 'Devemos respeitar o Nome de Deus porque Ele é nosso Pai e nosso Criador.'
+      },
+      {
+        id: 'q36',
+        topic: 'segundo_mandamento',
+        q: 'O que é jurar ou fazer um juramento?',
+        correct: 'Jurar ou fazer um juramento é tomar Deus como testemunho do que é afirmado ou prometido.',
+        wrong: [
+          'É dizer palavras ofensivas contra os santos e a Igreja.',
+          'É fazer uma promessa secreta apenas a um amigo sem mencionar Deus.',
+          'É mentir para escapar de um castigo justo.'
+        ],
+        note: 'É permitido fazer um juramento apenas quando temos uma razão grave e verdadeira, por exemplo, diante de um tribunal.'
+      },
+      {
+        id: 'q37',
+        topic: 'segundo_mandamento',
+        q: 'O que é jurar em vão (e o que é perjúrio)?',
+        correct: 'Jurar em vão é tomar Deus como testemunho em coisas sem importância ou em coisas que sabemos falsas (este último pecado se chama "perjúrio").',
+        wrong: [
+          'É invocar o Nome de Deus com devoção no início da Santa Missa.',
+          'É prestar depoimento verdadeiro em um tribunal para defender um inocente.',
+          'É cumprir fielmente uma promessa justa feita no Batismo.'
+        ],
+        note: 'Tomar Deus como testemunho do que sabemos falso é querer fazer de Deus cúmplice de uma mentira: chama-se perjúrio.'
+      },
+      {
+        id: 'q38',
+        topic: 'segundo_mandamento',
+        q: 'O que é blasfemar?',
+        correct: 'Blasfemar é dizer palavras injuriosas contra Deus, contra a religião, ou contra os Santos.',
+        wrong: [
+          'É contar uma piada inocente sem ofender a Deus nem ao próximo.',
+          'É fazer uma pergunta respeitosa ao padre para tirar uma dúvida de catecismo.',
+          'É cantar hinos de louvor a Deus em voz alta.'
+        ],
+        note: 'A blasfêmia é uma grave ofensa direta contra Deus, sua Igreja ou seus Santos.'
+      },
+      {
+        id: 'q39',
+        topic: 'segundo_mandamento',
+        q: 'O que é fazer um voto?',
+        correct: 'Fazer um voto é prometer a Deus realizar uma boa obra com a intenção de se obrigar sob pena de pecado.',
+        wrong: [
+          'É apenas desejar fazer algo bom se sobrar tempo, sem nenhum compromisso diante de Deus.',
+          'É prometer fazer algo mau para se vingar de alguém.',
+          'É escolher um candidato nas eleições civis do país.'
+        ],
+        note: 'Por isso nunca devemos fazer votos precipitados; mas, uma vez feito um voto válido, devemos cumpri-lo.'
+      },
+
+      // --- CAPÍTULO 10: 3º MANDAMENTO - SANTIFICAR DOMINGOS E FESTAS (Págs. 15 e 16) ---
+      {
+        id: 'q40',
+        topic: 'terceiro_mandamento',
+        q: 'O que você deve fazer para santificar o domingo?',
+        correct: 'Para santificar o domingo, devo: assistir à Missa; não realizar trabalhos proibidos.',
+        wrong: [
+          'Dormir o dia inteiro e deixar a Missa para outro dia da semana.',
+          'Trabalhar normalmente o dia todo para ganhar mais dinheiro.',
+          'Fazer apenas uma rápida oração em casa e dispensar a Missa.'
+        ],
+        note: 'O grande dever do terceiro mandamento é assistir à Missa no domingo sob pena de pecado mortal.'
+      },
+      {
+        id: 'q41',
+        topic: 'terceiro_mandamento',
+        q: 'Como é que você deve assistir à Missa?',
+        correct: 'Eu devo assistir à Missa ouvindo-a inteiramente com Fé, atenção e devoção.',
+        wrong: [
+          'Chegando depois da leitura do Evangelho e saindo antes da Comunhão.',
+          'Conversando com os amigos durante a celebração, desde que esteja dentro da igreja.',
+          'Apenas de corpo presente, pensando em negócios e distrações mundanas.'
+        ],
+        note: 'Devemos assistir à Santa Missa inteira com Fé, atenção e devoção.'
+      },
+      {
+        id: 'q42',
+        topic: 'terceiro_mandamento',
+        q: 'Por que você não deve trabalhar no domingo?',
+        correct: 'Não devo trabalhar no domingo porque é o dia da oração e do descanso.',
+        wrong: [
+          'Porque todo trabalho humano é mau e pecaminoso em qualquer dia da semana.',
+          'Porque Deus proibiu qualquer atividade intelectual ou leitura espiritual no domingo.',
+          'Apenas para ter tempo de frequentar lugares imorais.'
+        ],
+        note: 'O 3º mandamento proíbe obras servis (em que o corpo toma mais parte que o espírito), mas permite obras liberais.'
+      },
+      {
+        id: 'q43',
+        topic: 'terceiro_mandamento',
+        q: 'Você pode apesar disso fazer alguns trabalhos no domingo?',
+        correct: 'Sim, eu posso apesar disso fazer alguns trabalhos no domingo quando eles são necessários ou autorizados por um costume legítimo.',
+        wrong: [
+          'Não, em hipótese alguma, nem mesmo para cuidar de um doente ou preparar a comida.',
+          'Sim, qualquer trabalho pesado é permitido, desde que pague hora extra.',
+          'Sim, sempre que eu quiser adiantar tarefas comuns da semana.'
+        ],
+        note: 'Trabalhos necessários (como cuidar de enfermos, serviços essenciais) ou autorizados por costume legítimo são permitidos.'
+      },
+      {
+        id: 'q44',
+        topic: 'terceiro_mandamento',
+        q: 'Os que trabalham no domingo sem motivo grave cometem um pecado?',
+        correct: 'Sim, aqueles que trabalham no domingo sem motivo grave cometem um pecado porque eles impedem o próximo (e a si mesmos) a obedecer a Deus.',
+        wrong: [
+          'Não, porque hoje em dia ninguém mais precisa guardar o domingo.',
+          'Não, desde que trabalhem em silêncio e sem reclamar.',
+          'Apenas se trabalharem à noite, mas nunca pela manhã.'
+        ],
+        note: 'Trabalhar ou obrigar outros a trabalhar sem necessidade grave viola o mandamento de Deus.'
+      },
+      {
+        id: 'q45',
+        topic: 'terceiro_mandamento',
+        q: 'Os divertimentos são permitidos no domingo?',
+        correct: 'Sim, os divertimentos são permitidos no domingo, eles são até mesmo aconselhados, desde que sejam honestos e não impeçam de assistir à Missa.',
+        wrong: [
+          'Não, no domingo devemos ficar trancados e tristes sem nenhuma recreação.',
+          'Sim, qualquer divertimento é permitido no domingo, mesmo espetáculos imorais.',
+          'Sim, mesmo que o passeio impeça completamente de assistir à Santa Missa.'
+        ],
+        note: 'O domingo é dia de alegria cristã: divertimentos honestos são aconselhados após cumprir o dever da Missa.'
+      },
+
+      // --- CAPÍTULO 11: 4º MANDAMENTO - PAIS, FILHOS E PÁTRIA (Pág. 17) ---
+      {
+        id: 'q46',
+        topic: 'quarto_mandamento',
+        q: 'O que devem fazer os pais para a alma de seus filhos?',
+        correct: 'Os pais devem batizar o mais rápido possível seus filhos, educá-los de maneira cristã, corrigi-los de seus defeitos e dar-lhes o bom exemplo.',
+        wrong: [
+          'Esperar que os filhos cresçam até a idade adulta para decidir se querem ser batizados.',
+          'Deixar que os filhos façam todas as suas vontades sem nunca corrigir seus defeitos.',
+          'Preocupar-se apenas com o dinheiro e a carreira profissional deles, esquecendo a religião.'
+        ],
+        note: 'Os pais são responsáveis diante de Deus pela alma e pelo corpo dos filhos.'
+      },
+      {
+        id: 'q47',
+        topic: 'quarto_mandamento',
+        q: 'O que devem fazer os pais para educar de maneira cristã seus filhos?',
+        correct: 'Para educar de maneira cristã seus filhos, os pais devem: instruir-lhes eles mesmos das verdades da fé, velar para que frequentem o catecismo e confiar, se for possível, a educação deles a mestres cristãos.',
+        wrong: [
+          'Entregar a educação religiosa exclusivamente à televisão e às redes sociais.',
+          'Proibir os filhos de frequentar o catecismo para que tenham mais tempo livre.',
+          'Ensinar apenas boas maneiras sociais sem nunca falar de Jesus Cristo.'
+        ],
+        note: 'Os pais são os primeiros catequistas de seus filhos pelo ensino e pelo exemplo.'
+      },
+      {
+        id: 'q48',
+        topic: 'quarto_mandamento',
+        q: 'O que devem fazer os pais para o corpo de seus filhos?',
+        correct: 'Os pais devem velar sobre a vida e a saúde de seus filhos.',
+        wrong: [
+          'Não têm nenhuma obrigação de cuidar da saúde ou do sustento dos filhos.',
+          'Devem cuidar apenas da aparência exterior, descuidando da saúde e da modéstia.',
+          'Devem satisfazer todos os caprichos alimentares mesmo que prejudiquem a saúde.'
+        ],
+        note: 'Velar sobre a vida e a saúde dos filhos é um dever grave dos pais.'
+      },
+      {
+        id: 'q49',
+        topic: 'quarto_mandamento',
+        q: 'Quais são os deveres para com a pátria?',
+        correct: 'Os deveres para com a pátria são: respeitar a autoridade civil, obedecer às leis justas e cumprir com todos os deveres cívicos.',
+        wrong: [
+          'Obedecer até mesmo às leis injustas que mandam ofender a Deus.',
+          'Desrespeitar todas as autoridades e sonegar os impostos justos.',
+          'Não ter nenhum amor ou dever para com o próprio país.'
+        ],
+        note: 'Os principais deveres cívicos são: pagar os impostos justos, defender a pátria e cumprir com consciência o dever eleitoral.'
+      },
+      {
+        id: 'q50',
+        topic: 'quarto_mandamento',
+        q: 'Você tem deveres para com os homens dos países estrangeiros?',
+        correct: 'Sim, tenho deveres para com os homens dos países estrangeiros porque eles são meus irmãos e porque Jesus Cristo disse: "Amai-vos uns aos outros."',
+        wrong: [
+          'Não, os deveres de justiça e caridade valem apenas para quem nasceu na nossa cidade.',
+          'Não, porque os estrangeiros não foram criados por Deus.',
+          'Sim, mas apenas se falarem a mesma língua que nós.'
+        ],
+        note: 'O amor cristão abraça todos os homens como irmãos, sem desprezo por nenhum povo.'
+      },
+
+      // --- CAPÍTULO 12: 5º MANDAMENTO - VIDA E ESCÂNDALO (Pág. 18) ---
+      {
+        id: 'q51',
+        topic: 'quinto_mandamento',
+        q: 'O que lhe proíbe o quinto mandamento?',
+        correct: 'O quinto mandamento de Deus me proíbe tudo o que pode prejudicar a vida do corpo ou a vida da alma, em mim mesmo ou no meu próximo.',
+        wrong: [
+          'Proíbe apenas tirar a vida física, não tendo relação nenhuma com a vida da alma ou o mau exemplo.',
+          'Proíbe defender a própria vida ou a família contra um agressor injusto.',
+          'Proíbe corrigir um amigo quando ele está prestes a cometer um pecado grave.'
+        ],
+        note: 'Deus nos deu o dom da vida do corpo e da vida da alma; devemos respeitar ambos.'
+      },
+      {
+        id: 'q52',
+        topic: 'quinto_mandamento',
+        q: 'Como você pode prejudicar o próximo em seu corpo?',
+        correct: 'Eu posso prejudicar o próximo em seu corpo matando-o voluntariamente ou por imprudência, machucando-o ou batendo nele injustamente.',
+        wrong: [
+          'Ajudando-o a cuidar de sua saúde e evitando brigas.',
+          'Apenas se usar uma arma, pois bater injustamente ou agir com imprudência grave não é pecado.',
+          'Praticando esportes honestos e respeitosos no recreio.'
+        ],
+        note: 'Tanto o homicídio quanto a imprudência grave, ferimentos ou agressões injustas violam o 5º mandamento.'
+      },
+      {
+        id: 'q53',
+        topic: 'quinto_mandamento',
+        q: 'Há casos onde é permitido matar (segundo o catecismo)?',
+        correct: 'Sim, há casos onde é permitido matar: para punir um criminoso condenado por um tribunal, para defender sua pátria contra o inimigo, para se defender contra um malfeitor, quando não há como salvar sua vida de outra maneira.',
+        wrong: [
+          'Sim, sempre que alguém nos insultar ou prejudicar nos negócios.',
+          'Não, nem mesmo em legítima defesa quando não há outro meio de salvar a própria vida.',
+          'Sim, por vingança pessoal ou quando alguém estiver gravemente doente.'
+        ],
+        note: 'A legítima defesa necessária quando não há outro meio de salvar a vida é lícita.'
+      },
+      {
+        id: 'q54',
+        topic: 'quinto_mandamento',
+        q: 'Como você pode prejudicar o próximo em sua alma?',
+        correct: 'Eu posso prejudicar o próximo em sua alma pelo escândalo, quer dizer, levando-o ao pecado por minhas palavras, meus escritos ou meus exemplos.',
+        wrong: [
+          'Convidando-o para assistir à Santa Missa e rezar o terço.',
+          'Dando bom exemplo de modéstia, sinceridade e obediência.',
+          'Aconselhando-o a evitar más companhias e leituras ruins.'
+        ],
+        note: 'O escândalo mata a vida da graça na alma do próximo ao levá-lo ao pecado.'
+      },
+
+      // --- CAPÍTULO 13: 6º E 9º MANDAMENTOS - A VIRTUDE DA PUREZA (Pág. 19) ---
+      {
+        id: 'q55',
+        topic: 'pureza',
+        q: 'Recite os sexto e o nono mandamentos de Deus:',
+        correct: 'Não pecarás contra a castidade, não desejarás a mulher do próximo.',
+        wrong: [
+          'Não furtarás, não desejarás injustamente o bem do próximo.',
+          'Não matarás, não levantarás falso testemunho.',
+          'Não tomarás o Santo Nome de Deus em vão, santificarás os domingos.'
+        ],
+        note: 'O 6º mandamento guarda as ações e palavras puras; o 9º guarda a pureza do coração e dos desejos.'
+      },
+      {
+        id: 'q56',
+        topic: 'pureza',
+        q: 'O que lhe proíbe a virtude da pureza?',
+        correct: 'A virtude de pureza me proíbe os pensamentos, os desejos, os olhares, as palavras, as leituras, as ações que podem manchar meu corpo e minha alma.',
+        wrong: [
+          'Proíbe apenas as ações externas visíveis, pois pensamentos e olhares impuros consentidos não são pecado.',
+          'Proíbe o matrimônio cristão e a amizade honesta e respeitosa entre as pessoas.',
+          'Proíbe apenas as palavras feias, permitindo qualquer leitura, espetáculo ou imagem imoral.'
+        ],
+        note: 'A pureza exige vigilância sobre os sentidos, a imaginação, o olhar, as palavras, as leituras e as ações.'
+      },
+      {
+        id: 'q57',
+        topic: 'pureza',
+        q: 'Por que a impureza é um pecado?',
+        correct: 'A impureza é um pecado porque a alma e o corpo, que ela mancha, tinham se tornado pela graça a morada do Espírito Santo.',
+        wrong: [
+          'Porque o corpo humano é mau por natureza e foi criado pelo demônio.',
+          'Apenas porque a sociedade acha feio, mas não ofende a Deus nem mancha a alma.',
+          'Somente quando outra pessoa vê; sozinho nunca existe pecado contra a pureza.'
+        ],
+        note: 'Pelo Batismo e pela graça santificante, nossa alma e nosso corpo são templos vivos do Espírito Santo!'
+      },
+      {
+        id: 'q58',
+        topic: 'pureza',
+        q: 'Segundo o catecismo, quais são as principais ocasiões que levam à impureza (e que devemos evitar)?',
+        correct: 'O ócio, a intemperança, os colegas ruins, as conversas desonestas, as leituras ruins, os espetáculos e cinemas imorais, certas audições de rádio/televisão, a falta de modéstia no porte e nas danças.',
+        wrong: [
+          'O trabalho aplicado, a oração frequente, a leitura da vida dos santos e os divertimentos honestos.',
+          'A frequência aos sacramentos da Confissão e da Comunhão e a devoção à Santíssima Virgem.',
+          'O estudo do catecismo, o pudor no vestir e a companhia de bons amigos cristãos.'
+        ],
+        note: 'Para conservar a pureza, é indispensável fugir do ócio, das más companhias, da imodéstia e dos meios de comunicação imorais.'
+      },
+
+      // --- CAPÍTULO 14: 7º E 10º MANDAMENTOS - BENS DA TERRA (Págs. 20 e 21) ---
+      {
+        id: 'q59',
+        topic: 'setimo_decimo',
+        q: 'Recite o sétimo e o décimo mandamentos de Deus:',
+        correct: 'Não roubarás, não desejarás injustamente o bem do próximo.',
+        wrong: [
+          'Não pecarás contra a castidade, não desejarás a mulher do próximo.',
+          'Honrarás pai e mãe, não matarás.',
+          'Não levantarás falso testemunho, não jurarás em vão.'
+        ],
+        note: 'O 7º mandamento proíbe a injustiça nas ações; o 10º proíbe a cobiça injusta no coração.'
+      },
+      {
+        id: 'q60',
+        topic: 'setimo_decimo',
+        q: 'O que lhe proíbe o sétimo e o décimo mandamentos de Deus?',
+        correct: 'O sétimo e o décimo mandamentos de Deus me proíbem de pegar, guardar, estragar ou até mesmo desejar injustamente o que pertence ao próximo.',
+        wrong: [
+          'Proíbem apenas assaltar bancos, mas não proíbem estragar objetos alheios ou guardar algo achado.',
+          'Proíbem trabalhar honestamente para sustentar a própria família.',
+          'Proíbem desejar ter uma casa própria comprada com trabalho honesto.'
+        ],
+        note: 'Estragar propositalmente o que é do outro ou desejar injustamente seus bens também fere esses mandamentos.'
+      },
+      {
+        id: 'q61',
+        topic: 'setimo_decimo',
+        q: 'Para quem devem servir os bens da Terra e a quem eles pertencem?',
+        correct: 'Os bens da Terra devem servir para todos os homens, e pertencem a Deus que os criou e àqueles que os possuem legitimamente.',
+        wrong: [
+          'Pertencem apenas aos mais fortes que conseguirem tomá-los à força.',
+          'Não pertencem a ninguém legitimamente, podendo qualquer um pegar o que quiser.',
+          'Pertencem exclusivamente aos ricos, sem nenhuma obrigação de caridade para com os pobres.'
+        ],
+        note: 'Deus é o Senhor supremo de todos os bens e respeita o direito de propriedade legítima.'
+      },
+      {
+        id: 'q62',
+        topic: 'setimo_decimo',
+        q: 'Quais são os que pegam ou guardam injustamente o bem do próximo?',
+        correct: 'Pegam injustamente os ladrões e os que privam alguém do que lhe é devido; guardam injustamente os que não pagam suas dívidas, não devolvem o que pegaram ou guardam o que encontraram.',
+        wrong: [
+          'Aqueles que devolvem imediatamente um objeto perdido ao seu verdadeiro dono.',
+          'Aqueles que pagam em dia suas dívidas e o salário justo aos empregados.',
+          'Aqueles que compram algo pagando o preço justo combinado.'
+        ],
+        note: '“Achado não é roubado” é uma mentira: guardar o que se encontrou sem procurar o dono é injustiça.'
+      },
+      {
+        id: 'q63',
+        topic: 'setimo_decimo',
+        q: 'A que são obrigados os que pegaram ou guardaram algo do próximo?',
+        correct: 'Aqueles que pegaram ou guardaram o bem do próximo são obrigados a devolver o mais rápido possível.',
+        wrong: [
+          'Apenas a pedir desculpas de boca, ficando com o objeto roubado para si.',
+          'Não precisam devolver nada se já tiverem confessado o pecado ao padre.',
+          'Podem esperar muitos anos até que o dono esqueça do objeto.'
+        ],
+        note: 'Sem a restituição (quando possível), o pecado contra a justiça não é perdoado.'
+      },
+
+      // --- CAPÍTULO 15: 8º MANDAMENTO - A VERDADE E REPUTAÇÃO (Págs. 22 e 23) ---
+      {
+        id: 'q64',
+        topic: 'oitavo_mandamento',
+        q: 'O que lhe proíbe o oitavo mandamento de Deus?',
+        correct: 'O oitavo mandamento de Deus me proíbe: mentir; fazer falsos testemunhos nos tribunais; prejudicar a reputação do próximo.',
+        wrong: [
+          'Proíbe dizer a verdade quando ela puder desagradar alguém.',
+          'Proíbe guardar um segredo confiado por um amigo.',
+          'Proíbe apenas mentir diante de um juiz, mas permite mentir em casa e na escola.'
+        ],
+        note: 'Deus é a própria Verdade; por isso exige que respeitemos a verdade e a boa fama do próximo.'
+      },
+      {
+        id: 'q65',
+        topic: 'oitavo_mandamento',
+        q: 'O que é mentir e é permitido mentir alguma vez?',
+        correct: 'Mentir é falar contrário a seu pensamento com a intenção de enganar. Não, não é permitido mentir, nem mesmo para se desculpar ou para ajudar alguém.',
+        wrong: [
+          'É permitido mentir sempre que quisermos escapar de uma bronca ou ajudar um amigo.',
+          'Mentir só é pecado quando causa prejuízo financeiro a outra pessoa.',
+          'Mentir é apenas esquecer um compromisso sem querer.'
+        ],
+        note: 'Nunca é lícito dizer uma mentira, nem mesmo por brincadeira maldosa ou para se desculpar.'
+      },
+      {
+        id: 'q66',
+        topic: 'oitavo_mandamento',
+        q: 'Como você pode afetar o seu próximo em sua reputação?',
+        correct: 'Eu posso prejudicar o próximo em sua reputação pela calúnia, pela maledicência (fofoca) e pelo julgamento temerário.',
+        wrong: [
+          'Elogiando suas boas qualidades e defendendo sua inocência.',
+          'Rezando por sua conversão em segredo sem contar seus erros aos outros.',
+          'Corrigindo-o fraternalmente em particular com caridade.'
+        ],
+        note: 'A boa reputação vale mais que riquezas; destruí-la exige reparação.'
+      },
+      {
+        id: 'q67',
+        topic: 'oitavo_mandamento',
+        q: 'Qual é a diferença entre caluniar, fofocar (maledicência) e julgar temerariamente?',
+        correct: 'Caluniar é acusar o próximo de um defeito ou erro falso; fofocar é divulgar sem necessidade erros verdadeiros do próximo; julgar temerariamente é pensar mal dos outros sem provas suficientes.',
+        wrong: [
+          'Caluniar e fofocar são a mesma coisa, e julgar temerariamente não é pecado porque fica só no pensamento.',
+          'Fofocar não é pecado quando aquilo que contamos sobre o outro é verdadeiro.',
+          'Caluniar é apenas alertar os pais sobre um perigo real que um filho corre.'
+        ],
+        note: 'Mesmo quando um defeito do próximo é verdadeiro, espalhá-lo sem necessidade grave é pecado de maledicência/fofoca!'
+      },
+
+      // --- CAPÍTULO 16: OS MANDAMENTOS DA IGREJA (Págs. 24 e 25) ---
+      {
+        id: 'q68',
+        topic: 'mandamentos_igreja',
+        q: 'A Igreja tem o direito de fazer mandamentos e por que ela nos dá mandamentos?',
+        correct: 'Sim, a Igreja tem o direito de fazer mandamentos; Jesus Cristo disse que desobedecer à Igreja é desobedecer a Ele mesmo. Ela os dá para nos ajudar a obedecer melhor aos mandamentos de Deus e ao Evangelho.',
+        wrong: [
+          'Não, a Igreja só pode dar conselhos opcionais que ninguém é obrigado a cumprir.',
+          'Sim, mas apenas para dificultar a vida dos fiéis sem relação com o Evangelho.',
+          'Não, porque Jesus Cristo nunca deu autoridade de governar aos Apóstolos e à Igreja.'
+        ],
+        note: '“Quem vos ouve, a Mim ouve; quem vos despreza, a Mim despreza” (Lc 10, 16).'
+      },
+      {
+        id: 'q69',
+        topic: 'mandamentos_igreja',
+        q: 'Quais são os cinco mandamentos da Igreja?',
+        correct: '1. Ouvir Missa inteira nos Domingos e festas de guarda; 2. Confessar-se ao menos uma vez por ano; 3. Comungar ao menos para a Páscoa da Ressurreição; 4. Jejuar e abster-se de carne conforme manda a Igreja; 5. Pagar o dízimo segundo o costume.',
+        wrong: [
+          '1. Ouvir Missa apenas no Natal; 2. Confessar-se uma vez na vida; 3. Nunca fazer jejum; 4. Não contribuir com a Igreja.',
+          '1. Amar a Deus; 2. Não matar; 3. Não furtar; 4. Honrar pai e mãe; 5. Não mentir.',
+          '1. Rezar apenas em casa; 2. Comungar sem se confessar de pecados mortais; 3. Trabalhar aos domingos.'
+        ],
+        note: 'A Penitência e a Eucaristia são os grandes meios de santificação da nossa alma.'
+      },
+      {
+        id: 'q70',
+        topic: 'mandamentos_igreja',
+        q: 'O que lhe ordena o primeiro mandamento da Igreja e quais são as 4 festas de obrigação no Brasil citadas no catecismo?',
+        correct: 'Ordena assistir à Missa e reservar para Deus os domingos e dias de festa de obrigação (sob pena de pecado mortal). No Brasil são: Natal, Circuncisão de Nosso Senhor, Corpus Christi e Imaculada Conceição de Nossa Senhora.',
+        wrong: [
+          'Ordena assistir à Missa apenas quando não estiver chovendo. As festas são Carnaval, Dia do Trabalho, Independência e Ano Novo.',
+          'Ordena apenas rezar o terço em casa nos feriados civis.',
+          'Não há nenhuma festa de obrigação além dos domingos.'
+        ],
+        note: 'Assistir ao ofício de Vésperas e outras cerimônias também é aconselhado pela Igreja.'
+      },
+
+      // --- CAPÍTULO 17: A IGREJA E O PAPA (Pág. 26) ---
+      {
+        id: 'q71',
+        topic: 'igreja_papa',
+        q: 'O que é a Igreja?',
+        correct: 'A Igreja é a sociedade dos fiéis instituída por Jesus Cristo, governada pelo Papa, e pelos bispos sob a autoridade do Papa.',
+        wrong: [
+          'É apenas o prédio de pedra onde se celebram as missas.',
+          'É um conjunto de várias religiões diferentes com doutrinas contraditórias.',
+          'É uma associação humana criada pelos imperadores romanos séculos depois de Cristo.'
+        ],
+        note: 'Jesus Cristo fundou uma única Igreja sobre São Pedro e os Apóstolos.'
+      },
+      {
+        id: 'q72',
+        topic: 'igreja_papa',
+        q: 'Quem é o Papa e quem são os bispos?',
+        correct: 'O Papa é o sucessor de São Pedro, o representante de Jesus Cristo e Chefe visível da Igreja. Os bispos são os sucessores dos Apóstolos, encarregados pelo Papa de governar as dioceses.',
+        wrong: [
+          'O Papa é um rei político comum e os bispos são escolhidos por eleições populares.',
+          'Os bispos têm autoridade superior à do Papa e não precisam obedecer-lhe.',
+          'São Pedro nunca teve sucessores na Igreja.'
+        ],
+        note: 'Nosso Senhor Jesus Cristo é o Chefe invisível da Igreja, e o Papa é o seu Vigário e Chefe visível na Terra.'
+      },
+      {
+        id: 'q73',
+        topic: 'igreja_papa',
+        q: 'Por que Nosso Senhor Jesus Cristo fundou a Igreja?',
+        correct: 'Nosso Senhor Jesus Cristo fundou a Igreja para continuar sua obra de salvação transmitindo-nos a Verdade e dando-nos a graça.',
+        wrong: [
+          'Para conquistar reinos terrenos e acumular tesouros materiais.',
+          'Apenas para organizar obras sociais sem se preocupar com a salvação eterna das almas.',
+          'Para substituir os 10 Mandamentos por leis humanas mutáveis.'
+        ],
+        note: 'Fora da Verdade e da graça que Cristo confiou à sua Igreja, a alma não encontra o caminho seguro para o Céu.'
+      },
+
+      // --- CAPÍTULO 18: PECADO VENIAL E OCASIÃO DE PECADO (Pág. 27) ---
+      {
+        id: 'q74',
+        topic: 'pecado_venial',
+        q: 'Quando você comete um pecado venial?',
+        correct: 'Eu cometo um pecado venial se desobedecer a Deus em matéria leve, ou em matéria grave, sem saber direito que é grave ou sem saber exatamente o que fiz.',
+        wrong: [
+          'Quando desobedeço a Deus em matéria grave com pleno conhecimento e pleno consentimento.',
+          'Quando sou tentado pelo demônio, mesmo resistindo e rejeitando a tentação.',
+          'Nunca, pois o pecado venial não existe.'
+        ],
+        note: 'A tentação resistida não é pecado, mas mérito; o pecado venial ocorre por matéria leve ou falta de pleno conhecimento/consentimento.'
+      },
+      {
+        id: 'q75',
+        topic: 'pecado_venial',
+        q: 'Por que esse pecado se chama venial?',
+        correct: 'Esse pecado se chama venial porque ele não retira a vida sobrenatural, mas ele nos inclina ao pecado mortal e nos faz merecer penas temporais que devemos sofrer neste mundo ou no outro.',
+        wrong: [
+          'Porque é totalmente inofensivo e não traz nenhuma consequência para a alma.',
+          'Porque apaga imediatamente a graça santificante e condena ao inferno sozinho.',
+          'Porque não precisa de arrependimento nem de penitência.'
+        ],
+        note: 'O pecado venial enfraquece a alma, inclina ao pecado mortal e merece penas temporais (nesta vida ou no Purgatório).'
+      },
+      {
+        id: 'q76',
+        topic: 'pecado_venial',
+        q: 'O que se chama "ocasião de pecado"?',
+        correct: 'Eu chamo de "ocasião de pecado" tudo o que leva a pecar.',
+        wrong: [
+          'Apenas o momento em que o sacerdote dá a absolvição no confessionário.',
+          'Uma boa leitura espiritual ou uma conversa edificante sobre os santos.',
+          'A resistência firme contra uma má companhia.'
+        ],
+        note: 'Quem ama o perigo nele perecerá: devemos fugir prontamente das ocasiões voluntárias de pecado.'
+      },
+
+      // --- CAPÍTULO 19: OS SETE PECADOS CAPITAIS / VÍCIOS (Págs. 28 e 29) ---
+      {
+        id: 'q77',
+        topic: 'vicios_capitais',
+        q: 'O que é um vício e quantos são os principais vícios (pecados capitais)?',
+        correct: 'Um vício é um defeito ou uma tendência má que nos leva ao pecado. Os principais vícios são sete: o orgulho, a avareza, a impureza, a inveja, a gula, a cólera e a preguiça.',
+        wrong: [
+          'Um vício é uma virtude natural. São apenas três: fé, esperança e caridade.',
+          'Um vício é um defeito físico hereditário sem relação com a vontade.',
+          'São cinco: prudência, justiça, fortaleza, temperança e religião.'
+        ],
+        note: 'Chamam-se "pecados capitais" porque são como cabeças ou fontes da maioria dos outros pecados.'
+      },
+      {
+        id: 'q78',
+        topic: 'vicios_capitais',
+        q: 'O que é um orgulhoso e o que é um avaro?',
+        correct: 'Um orgulhoso é aquele que se vangloria de suas qualidades, como se elas viessem dele mesmo, e despreza os outros. Um avaro é aquele que se apega demais a tudo o que possui e particularmente ao dinheiro.',
+        wrong: [
+          'Orgulhoso é quem agradece a Deus pelos talentos recebidos; avaro é quem dá esmolas aos pobres.',
+          'Orgulhoso é quem pede perdão quando erra; avaro é quem trabalha honestamente para sustentar a família.',
+          'Ambos são qualidades recomendadas pelo Evangelho para vencer na vida.'
+        ],
+        note: 'Tudo o que temos de bom vem de Deus; por isso o orgulho e a avareza afastam o coração do Criador.'
+      },
+      {
+        id: 'q79',
+        topic: 'vicios_capitais',
+        q: 'O que é um guloso e qual é a forma mais perigosa da gula?',
+        correct: 'Um guloso é aquele que come ou bebe com exagero pelo simples prazer de comer ou de beber. A forma mais perigosa da gula é a embriaguez, que faz perder a razão e conduz ao alcoolismo.',
+        wrong: [
+          'Guloso é quem agradece a Deus antes das refeições e come com moderação para manter a saúde.',
+          'A embriaguez não é pecado desde que a pessoa esteja em uma festa de fim de semana.',
+          'Gula é apenas comer alimentos doces em dias de festa.'
+        ],
+        note: 'A embriaguez priva o homem do uso da razão, rebaixa-o e arruína a saúde, a família e a sociedade.'
+      },
+      {
+        id: 'q80',
+        topic: 'vicios_capitais',
+        q: 'O que é um raivoso (cólera) e o que é um preguiçoso?',
+        correct: 'Um raivoso é aquele que se deixa levar pela violência contra as outras pessoas, animais ou coisas. Um preguiçoso é aquele que não quer trabalhar ou que trabalha com moleza.',
+        wrong: [
+          'Raivoso é quem defende a verdade com firmeza e caridade; preguiçoso é quem descansa no domingo.',
+          'Preguiçoso é quem dorme o necessário à noite após trabalhar com dedicação.',
+          'Raivoso é apenas quem grita, mas bater nos animais ou quebrar objetos não é cólera.'
+        ],
+        note: 'Devemos combater a cólera com a mansidão e a preguiça oferecendo nosso trabalho bem feito a Deus.'
+      },
+
+      // --- CAPÍTULO 20: VIDA CRISTÃ NO DIA A DIA (Págs. 30 e 31) ---
+      {
+        id: 'q81',
+        topic: 'vida_crista',
+        q: 'Qual é o meio de viver de maneira cristã o seu dia?',
+        correct: 'Para viver de maneira cristã o meu dia devo oferecer a Deus tudo o que faço e não devo fazer nada que possa desagradá-Lo.',
+        wrong: [
+          'Rezar apenas um minuto pela manhã e passar o resto do dia sem lembrar de Deus.',
+          'Fazer boas ações apenas quando alguém estiver olhando para nos elogiar.',
+          'Separar a religião apenas para o domingo, vivendo como pagão de segunda a sábado.'
+        ],
+        note: 'Ao acordar, oferecemos o dia a Deus; à noite, fazemos a oração e um breve exame de consciência.'
+      },
+      {
+        id: 'q82',
+        topic: 'vida_crista',
+        q: 'O que devemos fazer quando cometemos um pecado?',
+        correct: 'Quando cometo um pecado, devo me arrepender, pedir perdão a Deus (recitar imediatamente um bom ato de contrição) e prometer me confessar o mais rapidamente possível.',
+        wrong: [
+          'Desesperar-se e achar que Deus nunca mais vai nos perdoar.',
+          'Fingir que nada aconteceu e deixar para pensar nisso apenas daqui a muitos anos.',
+          'Comungar imediatamente sem arrependimento nem confissão prévia.'
+        ],
+        note: 'Jamais nos esqueçamos de que o Céu é nossa pátria e Deus está sempre pronto a perdoar o coração contrito.'
+      }
+    ];
+
+    // ==================== ESTADO DO APLICATIVO ====================
+    const STORAGE_KEY = 'catecismo_fsspx_quiz_v1';
+
+    let state = {
+      masteredIds: [],     // IDs de perguntas acertadas
+      wrongIds: [],        // IDs de perguntas erradas pendentes
+      bestScore: 0,        // Maior pontuação obtida
+      soundEnabled: true   // Efeitos sonoros via Web Audio API
+    };
+
+    let session = {
+      mode: 'quick',       // 'quick' | 'all' | 'topic' | 'wrong'
+      topicId: null,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      answered: false
+    };
+
+    let deferredInstallPrompt = null;
+
+    // ==================== INICIALIZAÇÃO ====================
+    function init() {
+      loadState();
+      updateSoundIcons();
+      renderHome();
+      setupInstallPrompt();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          state.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+          state.bestScore = Number(parsed.bestScore) || 0;
+          state.soundEnabled = parsed.soundEnabled !== false;
+        }
+      } catch (e) {
+        console.warn('Erro ao ler localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Erro ao salvar localStorage:', e);
+      }
+    }
+
+    // ==================== WEB AUDIO API (SONS SUAVES SEM URL EXTERNA) ====================
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);       // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'finish') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          osc.frequency.setValueAtTime(1046.5, now + 0.32);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          osc.start(now);
+          osc.stop(now + 0.65);
+        }
+      } catch (e) {
+        // Silencioso caso o navegador bloqueie áudio
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundIcons();
+      showToast(state.soundEnabled ? 'Som ativado' : 'Som desativado');
+      if (state.soundEnabled) playTone('correct');
+    }
+
+    function updateSoundIcons() {
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (state.soundEnabled) {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+      } else {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+      }
+    }
+
+    // ==================== NAVEGAÇÃO ENTRE TELAS ====================
+    function showView(viewId) {
+      ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      renderHome();
+      showView('view-home');
+    }
+
+    // ==================== RENDERIZAÇÃO DA TELA INICIAL ====================
+    function renderHome() {
+      document.getElementById('stat-total-questions').textContent = QUESTIONS.length;
+      document.getElementById('stat-mastered').textContent = state.masteredIds.length;
+      document.getElementById('stat-best-score').textContent = state.bestScore;
+      document.getElementById('btn-all-subtitle').textContent = `Todas as ${QUESTIONS.length} perguntas do catecismo`;
+
+      // Atualizar badge de revisão de erros
+      const wrongCount = state.wrongIds.length;
+      const wrongBadge = document.getElementById('wrong-count-badge');
+      wrongBadge.textContent = wrongCount === 1 ? '1 pendente' : `${wrongCount} pendentes`;
+      if (wrongCount > 0) {
+        wrongBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+      } else {
+        wrongBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500';
+      }
+
+      // Renderizar lista de temas
+      const container = document.getElementById('topics-list');
+      container.innerHTML = '';
+
+      TOPICS.forEach(topic => {
+        const topicQuestions = QUESTIONS.filter(q => q.topic === topic.id);
+        const total = topicQuestions.length;
+        const done = topicQuestions.filter(q => state.masteredIds.includes(q.id)).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const card = document.createElement('button');
+        card.onclick = () => startQuiz('topic', topic.id);
+        card.className = `card-sacred rounded-2xl p-4 text-left transition hover:border-gold-500 active:scale-[0.99] flex flex-col justify-between gap-3 ${
+          topic.highlight ? 'ring-2 ring-gold-500/40 bg-gradient-to-br from-white to-parchment-50' : ''
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2.5 w-full">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-900/5 border border-navy-900/10 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                ${topic.icon}
+              </div>
+              <div>
+                <div class="font-bold text-sm text-navy-950 leading-snug">${topic.title}</div>
+                <div class="text-xs text-slate-600 mt-0.5 line-clamp-2">${topic.desc}</div>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+              done === total && total > 0
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-parchment-200 text-navy-900'
+            }">
+              ${done}/${total}
+            </span>
+          </div>
+          <div class="w-full h-1.5 bg-parchment-200 rounded-full overflow-hidden">
+            <div class="h-full ${done === total && total > 0 ? 'bg-emerald-500' : 'bg-gold-500'} rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== LÓGICA DO QUIZ ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(mode, topicId = null) {
+      let pool = [];
+
+      if (mode === 'quick') {
+        pool = shuffleArray(QUESTIONS).slice(0, 15);
+      } else if (mode === 'all') {
+        pool = shuffleArray(QUESTIONS);
+      } else if (mode === 'topic') {
+        pool = shuffleArray(QUESTIONS.filter(q => q.topic === topicId));
+      } else if (mode === 'wrong') {
+        pool = shuffleArray(QUESTIONS.filter(q => state.wrongIds.includes(q.id)));
+        if (pool.length === 0) {
+          showToast('Você não tem erros pendentes! Parabéns!');
+          return;
+        }
+      }
+
+      session = {
+        mode,
+        topicId,
+        questions: pool,
+        currentIndex: 0,
+        score: 0,
+        correctCount: 0,
+        streak: 0,
+        answered: false
+      };
+
+      showView('view-quiz');
+      renderQuestion();
+    }
+
+    function replayCurrentMode() {
+      startQuiz(session.mode, session.topicId);
+    }
+
+    function renderQuestion() {
+      const qObj = session.questions[session.currentIndex];
+      const topicObj = TOPICS.find(t => t.id === qObj.topic);
+      const total = session.questions.length;
+      const currentNum = session.currentIndex + 1;
+
+      session.answered = false;
+
+      // Cabeçalho do quiz
+      document.getElementById('quiz-topic-badge').textContent =
+        session.mode === 'topic' && topicObj ? topicObj.title :
+        session.mode === 'wrong' ? 'Revisão de Erros' :
+        session.mode === 'all' ? 'Modo Completo' : 'Rodada Rápida';
+
+      document.getElementById('quiz-score').textContent = session.score;
+      document.getElementById('quiz-progress-text').textContent = `Pergunta ${currentNum} de ${total}`;
+      document.getElementById('quiz-streak-text').textContent =
+        session.streak >= 2 ? `🔥 ${session.streak} seguidas!` : '';
+
+      const pct = Math.round(((currentNum - 1) / total) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${Math.max(4, pct)}%`;
+
+      // Enunciado
+      document.getElementById('question-chapter').textContent = topicObj ? topicObj.title : 'Catecismo';
+      document.getElementById('question-text').textContent = qObj.q;
+
+      // Esconder feedback e botão próximo
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+      document.getElementById('next-btn-wrapper').classList.add('hidden');
+
+      // Montar opções embaralhadas
+      const options = shuffleArray([
+        { text: qObj.correct, isCorrect: true },
+        ...qObj.wrong.map(w => ({ text: w, isCorrect: false }))
+      ]);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.correct = opt.isCorrect ? '1' : '0';
+        btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-parchment-200 bg-parchment-50/70 hover:bg-parchment-100 hover:border-navy-700/40 transition flex items-start gap-3.5 cursor-pointer active:scale-[0.99]';
+
+        btn.innerHTML = `
+          <span class="option-letter w-8 h-8 rounded-xl bg-white border border-parchment-300 text-navy-900 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-navy-950 leading-snug font-medium flex-1">
+            ${opt.text}
+          </span>
+        `;
+
+        btn.onclick = () => selectOption(btn, opt.isCorrect, qObj);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedBtn, isCorrect, qObj) {
+      if (session.answered) return;
+      session.answered = true;
+
+      const allButtons = document.querySelectorAll('.option-btn');
+      allButtons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-parchment-100', 'hover:border-navy-700/40', 'cursor-pointer');
+        const btnIsCorrect = btn.dataset.correct === '1';
+
+        if (btnIsCorrect) {
+          btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 flex items-start gap-3.5 shadow-xs';
+          const badge = btn.querySelector('.option-letter');
+          badge.className = 'option-letter w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
+          badge.textContent = '✓';
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-950 flex items-start gap-3.5';
+          const badge = btn.querySelector('.option-letter');
+          badge.className = 'option-letter w-8 h-8 rounded-xl bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
+          badge.textContent = '✕';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Atualizar pontuação e histórico
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackExp = document.getElementById('feedback-explanation');
+
+      if (isCorrect) {
+        playTone('correct');
+        session.streak += 1;
+        const bonus = Math.min(session.streak - 1, 5) * 2;
+        session.score += 10 + bonus;
+        session.correctCount += 1;
+
+        if (!state.masteredIds.includes(qObj.id)) {
+          state.masteredIds.push(qObj.id);
+        }
+        state.wrongIds = state.wrongIds.filter(id => id !== qObj.id);
+
+        feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/80 text-sm leading-relaxed space-y-1.5 animate-fade-up';
+        feedbackTitle.className = 'flex items-center gap-2 font-bold text-base text-emerald-800';
+        feedbackTitle.innerHTML = `<span>✓ Resposta Correta!</span> <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-200/70">+${10 + bonus} pts</span>`;
+        feedbackExp.innerHTML = `<p class="text-emerald-950">${qObj.note}</p>`;
+      } else {
+        playTone('wrong');
+        session.streak = 0;
+
+        if (!state.wrongIds.includes(qObj.id)) {
+          state.wrongIds.push(qObj.id);
+        }
+
+        feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50/80 text-sm leading-relaxed space-y-2 animate-fade-up';
+        feedbackTitle.className = 'flex items-center gap-2 font-bold text-base text-rose-800';
+        feedbackTitle.innerHTML = `<span>✕ Atenção à resposta do Catecismo:</span>`;
+        feedbackExp.innerHTML = `
+          <p class="font-semibold text-navy-950 bg-white/80 p-3 rounded-xl border border-rose-200/80">
+            “${qObj.correct}”
+          </p>
+          <p class="text-slate-700 text-xs sm:text-sm">${qObj.note}</p>
+        `;
+      }
+
+      if (session.score > state.bestScore) {
+        state.bestScore = session.score;
+      }
+      saveState();
+
+      document.getElementById('quiz-score').textContent = session.score;
+      document.getElementById('quiz-streak-text').textContent =
+        session.streak >= 2 ? `🔥 ${session.streak} seguidas!` : '';
+
+      const pct = Math.round(((session.currentIndex + 1) / session.questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      feedbackBox.classList.remove('hidden');
+
+      const nextBtnWrapper = document.getElementById('next-btn-wrapper');
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.querySelector('span').textContent =
+        session.currentIndex + 1 >= session.questions.length ? 'Ver Resultado Final' : 'Próxima Pergunta';
+      nextBtnWrapper.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex + 1 < session.questions.length) {
+        session.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      playTone('finish');
+      const total = session.questions.length;
+      const pct = Math.round((session.correctCount / total) * 100);
+
+      document.getElementById('res-correct').textContent = `${session.correctCount}/${total}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-points').textContent = session.score;
+
+      let rank = 'Iniciante na Fé';
+      let msg = 'Continue praticando! Cada pergunta estudada ajuda a guardar os mandamentos de Deus.';
+
+      if (pct === 100) {
+        rank = 'Excelente Catequizando • 100%';
+        msg = 'Parabéns! Você respondeu todas as perguntas com fidelidade exemplar ao Catecismo!';
+      } else if (pct >= 80) {
+        rank = 'Fiel Discípulo';
+        msg = 'Ótimo desempenho! Você conhece muito bem a doutrina católica. Revise os poucos pontos que faltaram.';
+      } else if (pct >= 50) {
+        rank = 'Bom Estudante do Catecismo';
+        msg = 'Bom trabalho! Use a opção "Revisar Erros" no menu inicial para fixar as respostas que ainda ficaram em dúvida.';
+      }
+
+      document.getElementById('result-rank').textContent = rank;
+      document.getElementById('result-message').textContent = msg;
+
+      showView('view-result');
+    }
+
+    // ==================== COMPARTILHAMENTO & INSTALAÇÃO ====================
+    function getShareUrl() {
+      return window.location.href;
+    }
+
+    async function shareApp() {
+      const url = getShareUrl();
+      const shareData = {
+        title: 'Quiz Catecismo FSSPX — Para Aprender',
+        text: 'Aprenda o Catecismo Católico jogando! Quiz completo com os 10 Mandamentos, Virtude da Pureza, Virtudes Teologais e muito mais:',
+        url: url
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      copyTextFallback(`${shareData.text} ${url}`);
+    }
+
+    async function shareResult() {
+      const url = getShareUrl();
+      const total = session.questions.length;
+      const pct = Math.round((session.correctCount / total) * 100);
+      const text = `Fiz ${session.score} pontos (${session.correctCount}/${total} acertos — ${pct}%) no Quiz do Catecismo FSSPX! Teste seus conhecimentos também:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Meu Resultado no Quiz Catecismo FSSPX',
+            text: text,
+            url: url
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      copyTextFallback(`${text} ${url}`);
+    }
+
+    function copyTextFallback(textToCopy) {
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link e convite copiados! Cole no WhatsApp para compartilhar.');
+      } catch (e) {
+        showToast('Copie o endereço na barra do navegador para compartilhar.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function setupInstallPrompt() {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const nativeBox = document.getElementById('native-install-box');
+        const nativeBtn = document.getElementById('btn-native-install');
+        nativeBox.classList.remove('hidden');
+        nativeBtn.onclick = async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          nativeBox.classList.add('hidden');
+          closeInstallModal();
+        };
+      });
+    }
+
+    function openInstallModal() {
+      document.getElementById('modal-install').classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('modal-install').classList.add('hidden');
+    }
+
+    function openPrayersModal() {
+      document.getElementById('modal-prayers').classList.remove('hidden');
+    }
+
+    function closePrayersModal() {
+      document.getElementById('modal-prayers').classList.add('hidden');
+    }
+
+    function resetProgressConfirm() {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('modal-reset').classList.add('hidden');
+    }
+
+    function executeResetProgress() {
+      state.masteredIds = [];
+      state.wrongIds = [];
+      state.bestScore = 0;
+      saveState();
+      closeResetModal();
+      renderHome();
+      showToast('Progresso zerado com sucesso.');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Fechar modais ao clicar no fundo escuro
+    ['modal-install', 'modal-prayers', 'modal-reset'].forEach(modalId => {
+      document.getElementById(modalId).addEventListener('click', (e) => {
+        if (e.target.id === modalId) {
+          document.getElementById(modalId).classList.add('hidden');
+        }
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
